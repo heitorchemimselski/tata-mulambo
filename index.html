@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feiticeira do Inferno | Oráculo de Quimbanda & Trabalhos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --vermelho-sangue: #8B0000;
+            --vermelho-escuro: #4A0000;
+            --dourado: #C9A227;
+            --preto: #0D0D0D;
+            --texto-claro: #F5E6C8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--preto);
+            color: var(--texto-claro);
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(ellipse at top, #1a0000 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, #0a0a0a 0%, transparent 70%);
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid var(--vermelho-sangue);
+            position: relative;
+        }
+
+        header::before {
+            content: "✦";
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--dourado);
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dourado);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(201, 162, 39, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            font-size: 1.1rem;
+            color: #c9a227aa;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+            font-size: 1.15rem;
+            color: #e0d0b0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .secao {
+            background: linear-gradient(145deg, #1a1a1a, #120808);
+            border: 1px solid #3a1a1a;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secao::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--dourado), var(--vermelho-sangue));
+        }
+
+        .secao h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--dourado);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .secao p {
+            margin-bottom: 15px;
+            color: #d8c9a8;
+        }
+
+        .secao p:last-child {
+            margin-bottom: 0;
+        }
+
+        .lista-servicos {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .lista-servicos li {
+            padding: 12px 0;
+            border-bottom: 1px solid #2a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lista-servicos li:last-child {
+            border-bottom: none;
+        }
+
+        .nome-servico {
+            font-weight: 600;
+            color: #f0e0c0;
+        }
+
+        .descricao-servico {
+            font-size: 0.95rem;
+            color: #a09070;
+            flex: 1;
+        }
+
+        .preco {
+            color: var(--dourado);
+            font-family: 'Cinzel', serif;
+            white-space: nowrap;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--vermelho-sangue), var(--vermelho-escuro));
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            border: 1px solid var(--dourado);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background: linear-gradient(135deg, #a00000, #5a0000);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.6);
+        }
+
+        .aviso {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            border: 1px dashed #5a3030;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #b0a080;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 80px;
+            border-top: 1px solid #2a1a1a;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #806050;
+        }
+
+        footer strong {
+            color: var(--dourado);
+        }
+
+        /* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+        .whatsapp-flutuante {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, var(--vermelho-sangue), var(--vermelho-escuro));
+            color: var(--texto-claro);
+            border: 1px solid var(--dourado);
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 12px rgba(201, 162, 39, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-flutuante:hover {
+            background: linear-gradient(135deg, #a00000, #5a0000);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.7), 0 0 16px rgba(201, 162, 39, 0.45);
+        }
+
+        .whatsapp-flutuante svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--dourado);
+            flex-shrink: 0;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.ativo {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #1a1212, #0f0a0a);
+            border: 1px solid var(--vermelho-sangue);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--dourado);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .fechar-modal {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #c9a227;
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .fechar-modal:hover {
+            color: #fff;
+        }
+
+        .form-grupo {
+            margin-bottom: 18px;
+        }
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 6px;
+            color: #d8c9a8;
+            font-size: 0.95rem;
+        }
+
+        .form-grupo input,
+        .form-grupo select,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0d0d0d;
+            border: 1px solid #3a2a2a;
+            border-radius: 5px;
+            color: #f5e6c8;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+        }
+
+        .form-grupo input:focus,
+        .form-grupo select:focus,
+        .form-grupo textarea:focus {
+            outline: none;
+            border-color: var(--dourado);
+        }
+
+        .form-grupo textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .botao-enviar {
+            width: 100%;
+            margin-top: 10px;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--vermelho-sangue), var(--vermelho-escuro));
+            color: var(--texto-claro);
+            border: 1px solid var(--dourado);
+            border-radius: 5px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .botao-enviar:hover {
+            background: linear-gradient(135deg, #a00000, #5a0000);
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            .lista-servicos li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .whatsapp-flutuante {
+                bottom: 16px;
+                right: 16px;
+                padding: 12px 16px;
+                font-size: 0.78rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Feiticeira do Inferno</div>
+        <div class="subtitulo">Oráculo de Quimbanda • Trabalhos</div>
+    </header>
+
+    <div class="container">
+        <p class="intro">
+            Bem-vindo ao portal da <strong>Feiticeira do Inferno</strong>.  
+            Aqui você encontra leituras profundas no Oráculo de Quimbanda e trabalhos espirituais 
+            realizados com respeito às forças e aos guias.  
+            Tudo com discrição, ética e alinhamento espiritual.
+        </p>
+
+        <!-- SEÇÃO SOBRE A FEITICEIRA -->
+        <section class="secao">
+            <h2>✦ Sobre a Feiticeira</h2>
+            <p>
+                Com anos de caminhada nos mistérios do oráculo e nos fundamentos da Quimbanda, 
+                meu trabalho é pautado pela seriedade, sigilo absoluto e respeito às entidades que regem cada encruzilhada.
+            </p>
+            <p>
+                Acredito na espiritualidade sem ilusões: o Oráculo de Quimbanda revela o que precisa ser visto com clareza, 
+                e os trabalhos com Exu e Pombagira são firmados apenas após consulta, 
+                garantindo que cada movimento esteja alinhado com o seu caminho e com a permissão das forças.
+            </p>
+        </section>
+
+        <!-- SEÇÃO ORÁCULO DE QUIMBANDA -->
+        <section class="secao">
+            <h2>✦ Oráculo de Quimbanda</h2>
+            <p>
+                Consultas detalhadas com os mistérios das entidades.  
+                Leituras claras, diretas e sem enrolação — focadas no que realmente importa.
+            </p>
+
+            <ul class="lista-servicos">
+                <li>
+                    <div>
+                        <div class="nome-servico">Consulta Simples</div>
+                        <div class="descricao-servico">Pergunta específica • Resposta objetiva</div>
+                    </div>
+                    <span class="preco">R$ 45</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Consulta Completa (Aprofundada)</div>
+                        <div class="descricao-servico">Visão ampla da situação • Passado, presente e futuro</div>
+                    </div>
+                    <span class="preco">R$ 90</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Consulta Amor & Relacionamentos</div>
+                        <div class="descricao-servico">Dinâmicas afetivas • Bloqueios e caminhos</div>
+                    </div>
+                    <span class="preco">R$ 75</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Consulta Anual / Previsão do Ano</div>
+                        <div class="descricao-servico">Ciclos e tendências gerais</div>
+                    </div>
+                    <span class="preco">R$ 150</span>
+                </li>
+            </ul>
+
+            <button class="botao" onclick="abrirModal('oraculo')">Solicitar Consulta</button>
+        </section>
+
+        <!-- SEÇÃO TRABALHOS DE QUIMBANDA -->
+        <section class="secao">
+            <h2>✦ Trabalhos de Quimbanda</h2>
+            <p>
+                Trabalhos realizados sob a regência dos Exus e Pombagiras, 
+                sempre com consulta prévia e alinhamento com as forças.  
+                Não realizamos trabalhos de dano gratuito ou sem justificativa espiritual.
+            </p>
+
+            <ul class="lista-servicos">
+                <li>
+                    <div>
+                        <div class="nome-servico">Abertura de Caminhos</div>
+                        <div class="descricao-servico">Limpeza de obstáculos e atrativos de oportunidades</div>
+                    </div>
+                    <span class="preco">Sob consulta</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Proteção Espiritual</div>
+                        <div class="descricao-servico">Fortalecimento e escudo contra influências negativas</div>
+                    </div>
+                    <span class="preco">Sob consulta</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Amor e Atração</div>
+                        <div class="descricao-servico">Trabalhos de união, reconciliação ou atração (ética)</div>
+                    </div>
+                    <span class="preco">Sob consulta</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Descarrego e Limpeza</div>
+                        <div class="descricao-servico">Remoção de cargas, olho gordo e demandas leves</div>
+                    </div>
+                    <span class="preco">Sob consulta</span>
+                </li>
+                <li>
+                    <div>
+                        <div class="nome-servico">Consulta com Exu / Pombagira</div>
+                        <div class="descricao-servico">Direcionamento espiritual e diagnóstico</div>
+                    </div>
+                    <span class="preco">Sob consulta</span>
+                </li>
+            </ul>
+
+            <button class="botao" onclick="abrirModal('quimbanda')">Solicitar Trabalho</button>
+        </section>
+
+        <div class="aviso">
+            <strong>Importante:</strong> Todos os trabalhos e consultas são realizados com responsabilidade espiritual.  
+            Resultados dependem do merecimento, do caminho e da vontade das forças.  
+            Não prometemos milagres instantâneos.
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Feiticeira do Inferno</strong></p>
+        <p>Oráculo de Quimbanda & Trabalhos</p>
+        <p style="margin-top: 15px; font-size: 0.8rem;">© 2026 — Todos os direitos reservados</p>
+    </footer>
+
+    <!-- ========== BOTÃO FLUTUANTE WHATSAPP ========== -->
+    <button class="whatsapp-flutuante" onclick="abrirWhatsAppDireto()" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.402L3.1 29.02l6.792-1.782a12.743 12.743 0 0 0 6.112 1.562h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.052A12.715 12.715 0 0 0 16.004 3.2zm0 23.438h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.058 1.076-3.93-.252-.402a10.594 10.594 0 0 1-1.628-5.652c0-5.864 4.772-10.636 10.64-10.636 2.842 0 5.512 1.108 7.52 3.118a10.568 10.568 0 0 1 3.114 7.522c0 5.866-4.774 10.634-10.638 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.292-.108-.506-.16-.72.16-.212.32-.824 1.04-1.01 1.254-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.374.48-.56.16-.186.212-.32.32-.534.106-.212.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.212 0-.56.08-.852.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.212 2.256 3.444 5.464 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.892-.774 2.158-1.52.266-.748.266-1.388.186-1.52-.08-.134-.292-.214-.612-.374z"/>
+        </svg>
+        <span>Dúvidas no WhatsApp</span>
+    </button>
+
+    <!-- ========== MODAL ORÁCULO ========== -->
+    <div class="modal-overlay" id="modal-oraculo">
+        <div class="modal">
+            <button class="fechar-modal" onclick="fecharModal('oraculo')">×</button>
+            <h3>Solicitar Consulta com Oráculo</h3>
+
+            <form onsubmit="enviarWhatsApp(event, 'oraculo')">
+                <div class="form-grupo">
+                    <label>Seu nome</label>
+                    <input type="text" id="nome-oraculo" required placeholder="Como posso te chamar?">
+                </div>
+
+                <div class="form-grupo">
+                    <label>Qual consulta você deseja?</label>
+                    <select id="servico-oraculo" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Consulta Simples - R$ 45">Consulta Simples — R$ 45</option>
+                        <option value="Consulta Completa (Aprofundada) - R$ 90">Consulta Completa (Aprofundada) — R$ 90</option>
+                        <option value="Consulta Amor & Relacionamentos - R$ 75">Consulta Amor & Relacionamentos — R$ 75</option>
+                        <option value="Consulta Anual / Previsão do Ano - R$ 150">Consulta Anual / Previsão do Ano — R$ 150</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label>Sua pergunta ou situação (opcional)</label>
+                    <textarea id="mensagem-oraculo" placeholder="Conte um pouco sobre o que deseja saber..."></textarea>
+                </div>
+
+                <button type="submit" class="botao-enviar">Ir para o WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== MODAL QUIMBANDA ========== -->
+    <div class="modal-overlay" id="modal-quimbanda">
+        <div class="modal">
+            <button class="fechar-modal" onclick="fecharModal('quimbanda')">×</button>
+            <h3>Solicitar Trabalho de Quimbanda</h3>
+
+            <form onsubmit="enviarWhatsApp(event, 'quimbanda')">
+                <div class="form-grupo">
+                    <label>Seu nome</label>
+                    <input type="text" id="nome-quimbanda" required placeholder="Como posso te chamar?">
+                </div>
+
+                <div class="form-grupo">
+                    <label>Qual trabalho você deseja?</label>
+                    <select id="servico-quimbanda" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Abertura de Caminhos">Abertura de Caminhos</option>
+                        <option value="Proteção Espiritual">Proteção Espiritual</option>
+                        <option value="Amor e Atração">Amor e Atração</option>
+                        <option value="Descarrego e Limpeza">Descarrego e Limpeza</option>
+                        <option value="Consulta com Exu / Pombagira">Consulta com Exu / Pombagira</option>
+                        <option value="Outro (vou explicar)">Outro (vou explicar na mensagem)</option>
+                    </select>
+                </div>
+
+                <div class="form-grupo">
+                    <label>Conte um pouco da sua situação</label>
+                    <textarea id="mensagem-quimbanda" required placeholder="Descreva o que está acontecendo e o que deseja..."></textarea>
+                </div>
+
+                <button type="submit" class="botao-enviar">Ir para o WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Número: +55 41 9742-2063
+        const NUMERO_WHATSAPP = "554197422063";
+
+        function abrirModal(tipo) {
+            document.getElementById(`modal-${tipo}`).classList.add('ativo');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModal(tipo) {
+            document.getElementById(`modal-${tipo}`).classList.remove('ativo');
+            document.body.style.overflow = '';
+        }
+
+        // Fechar modal clicando fora
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('ativo');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Função auxiliar para redirecionar no celular ou PC
+        function redirecionarWhatsApp(texto) {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const url = isMobile
+                ? `whatsapp://send?phone=${NUMERO_WHATSAPP}&text=${encodeURIComponent(texto)}`
+                : `https://api.whatsapp.com/send?phone=${NUMERO_WHATSAPP}&text=${encodeURIComponent(texto)}`;
+
+            window.open(url, '_blank');
+        }
+
+        // Botão flutuante para dúvidas gerais
+        function abrirWhatsAppDireto() {
+            const texto = `Olá, Feiticeira do Inferno! 🕯️\n\nVim pelo seu site e gostaria de tirar uma dúvida.`;
+            redirecionarWhatsApp(texto);
+        }
+
+        // Formulários dos modais
+        function enviarWhatsApp(event, tipo) {
+            event.preventDefault();
+
+            let nome, servico, mensagem, texto;
+
+            if (tipo === 'oraculo') {
+                nome = document.getElementById('nome-oraculo').value.trim();
+                servico = document.getElementById('servico-oraculo').value;
+                mensagem = document.getElementById('mensagem-oraculo').value.trim();
+
+                texto = `Olá, Feiticeira do Inferno! 🕯️\n\n` +
+                        `*Solicitação de Consulta no Oráculo*\n\n` +
+                        `Nome: ${nome}\n` +
+                        `Consulta desejada: ${servico}\n`;
+
+                if (mensagem) {
+                    texto += `\nPergunta/Situação:\n${mensagem}`;
+                }
+            } else {
+                nome = document.getElementById('nome-quimbanda').value.trim();
+                servico = document.getElementById('servico-quimbanda').value;
+                mensagem = document.getElementById('mensagem-quimbanda').value.trim();
+
+                texto = `Olá, Feiticeira do Inferno! 🔥\n\n` +
+                        `*Solicitação de Trabalho de Quimbanda*\n\n` +
+                        `Nome: ${nome}\n` +
+                        `Trabalho desejado: ${servico}\n\n` +
+                        `Situação:\n${mensagem}`;
+            }
+
+            redirecionarWhatsApp(texto);
+        }
+    </script>
+</body>
+</html>
